@@ -1,157 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Landing Page</title>
+<meta charset="UTF-8">
+<title>Responsive Landing Page</title>
 
-  <style>
+<style>
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        scroll-behavior: smooth;
     }
 
-    /* Navbar */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: transparent;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 40px;
-      transition: all 0.3s ease;
-      z-index: 1000;
+    /* NAVBAR */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 40px;
+        background: transparent;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.4s ease;
+        z-index: 1000;
     }
 
-    header.scrolled {
-      background-color: #1e293b;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    nav h1 {
+        color: white;
+        font-size: 24px;
+        transition: 0.4s;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #fff;
+    nav ul {
+        list-style: none;
+        display: flex;
     }
 
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 20px;
+    nav ul li {
+        margin-left: 25px;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: #fff;
-      padding: 8px 14px;
-      transition: 0.3s ease;
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 6px 10px;
+        transition: 0.4s;
+        border-radius: 6px;
     }
 
-    .nav-links a:hover {
-      background-color: #38bdf8;
-      color: #000;
-      border-radius: 6px;
+    nav ul li a:hover {
+        background: #38bdf8;
+        color: #0f172a;
     }
 
-    /* Sections */
+    /* NAVBAR SCROLLED STATE */
+    nav.scrolled {
+        background: #0f172a;
+        padding: 12px 40px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    nav.scrolled h1 {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    nav.scrolled ul li a {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    /* SECTIONS */
     section {
-      height: 100vh;
-      padding: 120px 40px;
+        min-height: 100vh;
+        padding: 100px 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
 
-    .hero {
-      background: linear-gradient(120deg, #2563eb, #1e3a8a);
-      color: white;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .content {
+        max-width: 800px;
     }
 
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
+    section h2 {
+        font-size: 2.7rem;
+        margin-bottom: 20px;
     }
 
-    .hero p {
-      font-size: 18px;
+    section p {
+        font-size: 1.1rem;
+        line-height: 1.6;
     }
 
-    .section {
-      background-color: #f1f5f9;
+    /* SECTION COLORS */
+    #home {
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+        color: white;
     }
 
-    h2 {
-      margin-bottom: 10px;
+    #about {
+        background: linear-gradient(135deg, #f97316, #fb923c);
+        color: white;
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      header {
-        padding: 15px 20px;
-      }
-
-      .nav-links {
-        gap: 10px;
-      }
-
-      .hero h1 {
-        font-size: 32px;
-      }
+    #services {
+        background: #e0f2fe;
+        color: #0f172a;
     }
-  </style>
+
+    #contact {
+        background: #0f172a;
+        color: white;
+    }
+
+    footer {
+        background: black;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    @media(max-width: 768px) {
+        section h2 {
+            font-size: 2.1rem;
+        }
+    }
+</style>
 </head>
+
 <body>
 
-  <!-- Navbar -->
-  <header id="navbar">
-    <div class="logo">MySite</div>
-    <nav>
-      <ul class="nav-links">
+<!-- NAVBAR -->
+<nav id="navbar">
+    <h1>MyLanding</h1>
+    <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+    </ul>
+</nav>
 
-  <!-- Sections -->
-  <section id="home" class="hero">
-    <h1>Responsive Landing Page</h1>
-    <p>Scroll down to see the navbar change</p>
-  </section>
+<!-- HOME -->
+<section id="home">
+    <div class="content">
+        <h2>Welcome to Our Website</h2>
+        <p>
+            This landing page includes a fixed navigation bar
+            whose font and background change smoothly on scroll.
+        </p>
+    </div>
+</section>
 
-  <section id="about" class="section">
-    <h2>About</h2>
-    <p>This landing page uses HTML, CSS and JavaScript.</p>
-  </section>
+<!-- ABOUT -->
+<section id="about">
+    <div class="content">
+        <h2>About Us</h2>
+        <p>
+            We design and develop responsive web pages with
+            interactive user interfaces using HTML, CSS,
+            and JavaScript.
+        </p>
+    </div>
+</section>
 
-  <section id="services" class="section">
-    <h2>Services</h2>
-    <p>Web Development | UI Design | SEO</p>
-  </section>
+<!-- SERVICES -->
+<section id="services">
+    <div class="content">
+        <h2>Our Services</h2>
+        <p>
+            Frontend development, UI design, interactive navigation,
+            and responsive layouts for modern websites.
+        </p>
+    </div>
+</section>
 
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <p>Email: example@email.com</p>
-  </section>
+<!-- CONTACT -->
+<section id="contact">
+    <div class="content">
+        <h2>Contact Us</h2>
+        <p>
+            Email: example@email.com <br><br>
+            Phone: +91 98765 43210
+        </p>
+    </div>
+</section>
 
-  <script>
+<footer>
+    © 2026 Responsive Landing Page
+</footer>
+
+<script>
     const navbar = document.getElementById("navbar");
 
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-      } else {
-        navbar.classList.remove("scrolled");
-      }
+        if (window.scrollY > 60) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
     });
-  </script>
+</script>
 
 </body>
 </html>
